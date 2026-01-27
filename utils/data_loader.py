@@ -3,7 +3,7 @@ import os
 
 def load_and_process_france_data(raw_dir="data/raw/France") -> pd.DataFrame:
     # --- Load Debt from World Bank ---
-    debt_path = os.path.join(raw_dir, "138151a4-6fe8-4339-9bb7-028bdb79d3b3_Data.csv")
+    debt_path = os.path.join(raw_dir, "France_debt_to_gdp.csv")
     df_wb = pd.read_csv(debt_path)
     df_wb = df_wb.dropna(subset=["Series Code"])
     df_wb = df_wb[(df_wb["Country Name"] == "France") & (df_wb["Series Code"] == "GC.DOD.TOTL.GD.ZS")]
